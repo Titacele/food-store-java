@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "eliminado": false,
+    "createdAt": "2024-03-01T10:00:00",
+    "nombre": "Admin",
+    "apellido": "FoodStore",
+    "email": "admin@foodstore.com",
+    "password": "admin123",
+    "rol": "ADMIN"
+  },
+  {
+    "id": 2,
+    "eliminado": false,
+    "createdAt": "2024-03-01T10:05:00",
+    "nombre": "Cliente",
+    "apellido": "Demo",
+    "email": "cliente@foodstore.com",
+    "password": "1234",
+    "rol": "CLIENTE"
+  }
+]

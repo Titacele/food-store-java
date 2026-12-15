@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Store – Catálogo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🍔 Food Store</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="nav-active">Inicio</a></li>
+        <li>
+          <a href="../store/cart/cart.html" class="nav-cart">
+            🛒 Carrito
+            <span id="cart-badge" class="cart-badge hidden">0</span>
+          </a>
+        </li>
+        <li id="admin-link" style="display:none;">
+          <a href="../admin/index.html">Panel Admin</a>
+        </li>
+        <li>
+          <button
+            class="btn-logout"
+            onclick="localStorage.removeItem('userData'); window.location.href='../auth/login/login.html'">
+            Cerrar sesión
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="layout">
+    <aside>
+      <h2>Categorías</h2>
+      <ul id="lista-categorias"></ul>
+    </aside>
+
+    <main>
+      <div class="search-bar">
+        <input type="search" id="buscador" placeholder="🔍 Buscar productos..." autocomplete="off" />
+      </div>
+
+      <p id="sin-resultados" class="sin-resultados hidden">
+        😕 No se encontraron productos con esa búsqueda.
+      </p>
+
+      <section>
+        <h2 id="titulo-seccion">Todos los productos</h2>
+        <div id="contenedor-productos"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p><strong>Food Store</strong> &copy; 2025 — Todos los derechos reservados.</p>
+    <p>📍 Av. Siempre Viva 742 | 📞 (011) 555-0113 | ✉️ contacto@foodstore.com</p>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Guard: sin sesión → login -->
+  <script>
+    if (!localStorage.getItem("userData")) {
+      window.location.href = "../auth/login/login.html";
+    }
+    // Mostrar link admin si corresponde
+    const _u = JSON.parse(localStorage.getItem("userData") || "{}");
+    if (_u.rol === "admin") {
+      document.getElementById("admin-link").style.display = "list-item";
+    }
+  </script>
+
+  <script type="module" src="../store/home/home.ts"></script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+2026-06-21 19:12:43.808640-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "PRODUCTO" not found (this database is empty); SQL statement:
+SELECT * FROM PRODUCTO [42104-224]
+2026-06-21 19:13:49.476995-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "PRODUCTO" not found (this database is empty); SQL statement:
+SELECT * FROM PRODUCTO [42104-224]

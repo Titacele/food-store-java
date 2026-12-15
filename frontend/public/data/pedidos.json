@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "eliminado": false,
+    "createdAt": "2024-03-10T20:30:00",
+    "estado": "PENDIENTE",
+    "formaPago": "EFECTIVO",
+    "total": 9000.0,
+    "usuario": {
+      "id": 2,
+      "eliminado": false,
+      "createdAt": "2024-03-01T10:05:00",
+      "nombre": "Cliente",
+      "apellido": "Demo",
+      "email": "cliente@foodstore.com",
+      "password": "1234",
+      "rol": "CLIENTE"
+    },
+    "detalles": [
+      {
+        "id": 1,
+        "cantidad": 2,
+        "subtotal": 9000.0,
+        "producto": {
+          "id": 1,
+          "eliminado": false,
+          "createdAt": "2024-02-01T08:00:00",
+          "nombre": "Pizza Muzzarella",
+          "precio": 4500.0,
+          "descripcion": "Pizza clásica con salsa de tomate y muzzarella derretida",
+          "stock": 20,
+          "imagen": "pizza.jpg",
+          "disponible": true,
+          "categorias": [
+            {
+              "id": 1,
+              "eliminado": false,
+              "createdAt": "2024-01-15T10:00:00",
+              "nombre": "Pizzas",
+              "descripcion": "Pizzas artesanales con masa fresca"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "eliminado": false,
+    "createdAt": "2024-03-12T21:15:00",
+    "estado": "ENTREGADO",
+    "formaPago": "TARJETA",
+    "total": 7600.0,
+    "usuario": {
+      "id": 2,
+      "eliminado": false,
+      "createdAt": "2024-03-01T10:05:00",
+      "nombre": "Cliente",
+      "apellido": "Demo",
+      "email": "cliente@foodstore.com",
+      "password": "1234",
+      "rol": "CLIENTE"
+    },
+    "detalles": [
+      {
+        "id": 2,
+        "cantidad": 2,
+        "subtotal": 7600.0,
+        "producto": {
+          "id": 4,
+          "eliminado": false,
+          "createdAt": "2024-02-02T09:30:00",
+          "nombre": "Hamburguesa Clásica",
+          "precio": 3800.0,
+          "descripcion": "Medallón de carne, lechuga, tomate, cebolla y mayo",
+          "stock": 30,
+          "imagen": "pizza.jpg",
+          "disponible": true,
+          "categorias": [
+            {
+              "id": 2,
+              "eliminado": false,
+              "createdAt": "2024-01-15T10:05:00",
+              "nombre": "Hamburguesas",
+              "descripcion": "Hamburguesas gourmet con ingredientes frescos"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

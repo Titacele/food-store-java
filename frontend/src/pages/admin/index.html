@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Store – Panel de Administración</title>
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+
+  <header>
+    <h1>⚙️ Food Store Admin</h1>
+    <nav>
+      <ul>
+        <li><a href="../client/index.html">← Volver a la Tienda</a></li>
+        <li>
+          <button class="btn-logout"
+            onclick="localStorage.removeItem('userData'); window.location.href='../auth/login/login.html'">
+            Cerrar sesión
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stats-bar" id="stats-bar"></div>
+
+    <div class="section-header">
+      <h2>📦 Inventario de Productos</h2>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-productos"></tbody>
+      </table>
+    </div>
+
+    <div class="form-card">
+      <button class="form-toggle" id="form-toggle">➕ Agregar Producto</button>
+      <div id="form-wrapper" class="form-wrapper hidden">
+        <h3>Nuevo Producto</h3>
+        <form id="form-producto">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="f-nombre">Nombre</label>
+              <input type="text" id="f-nombre" placeholder="Ej: Papas Fritas XL" required />
+            </div>
+            <div class="form-group">
+              <label for="f-precio">Precio ($)</label>
+              <input type="number" id="f-precio" min="0" step="0.01" placeholder="Ej: 1500" required />
+            </div>
+            <div class="form-group">
+              <label for="f-stock">Stock</label>
+              <input type="number" id="f-stock" min="0" placeholder="Ej: 20" required />
+            </div>
+            <div class="form-group">
+              <label for="f-categoria">Categoría</label>
+              <select id="f-categoria" required>
+                <option value="" disabled selected>Seleccioná una categoría</option>
+                <option value="Pizzas">🍕 Pizzas</option>
+                <option value="Hamburguesas">🍔 Hamburguesas</option>
+                <option value="Bebidas">🥤 Bebidas</option>
+                <option value="Postres">🍰 Postres</option>
+                <option value="Empanadas">🥟 Empanadas</option>
+                <option value="Ensaladas">🥗 Ensaladas</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="f-descripcion">Descripción</label>
+              <input type="text" id="f-descripcion" placeholder="Descripción breve del producto" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-guardar">💾 Guardar Producto</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Food Store</strong> — Panel de Administración &copy; 2025</p>
+  </footer>
+
+  <script>
+    const _u = JSON.parse(localStorage.getItem("userData") || "{}");
+    if (!_u.email) window.location.href = "../auth/login/login.html";
+    if (_u.rol !== "admin") window.location.href = "../client/index.html";
+  </script>
+
+  <script type="module" src="./admin.ts"></script>
+
+</body>
+</html>
